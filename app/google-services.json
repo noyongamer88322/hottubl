@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "594084842363",
+    "firebase_url": "https://earning-82ded-default-rtdb.firebaseio.com",
+    "project_id": "earning-82ded",
+    "storage_bucket": "earning-82ded.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:594084842363:android:759080672015d1a9e98bde",
+        "android_client_info": {
+          "package_name": "com.example.earning"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbtvyl4pR5slHG5uctqv58ealLdVeFdSQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
