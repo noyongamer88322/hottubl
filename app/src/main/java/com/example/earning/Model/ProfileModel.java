@@ -1,4 +1,4 @@
-package com.example.earning;
+package com.example.earning.Model;
 
 public class ProfileModel {
 

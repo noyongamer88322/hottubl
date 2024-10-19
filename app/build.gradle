@@ -73,5 +73,12 @@ dependencies {
     implementation 'androidx.multidex:multidex:2.0.1'
 
 
+    //Admobe ads
+    implementation("com.google.android.gms:play-services-ads:23.3.0")
+
+
+    ///Kamrumi
+    implementation 'com.karumi:dexter:6.2.3'
+
 
 }

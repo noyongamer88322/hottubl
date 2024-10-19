@@ -1,4 +1,4 @@
-package com.example.earning;
+package com.example.earning.Register;
 
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -11,6 +11,8 @@ import android.text.TextUtils;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.example.earning.MainActivity;
+import com.example.earning.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -49,7 +51,7 @@ public class LoginActivity extends AppCompatActivity {
     private void clickListener(){
 
         createNewBtn.setOnClickListener(v -> {
-            startActivity(new Intent(getApplicationContext(),RegistrationActivity.class));
+            startActivity(new Intent(getApplicationContext(), RegistrationActivity.class));
             finish();
         });
 

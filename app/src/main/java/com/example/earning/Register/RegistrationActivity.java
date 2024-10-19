@@ -1,4 +1,4 @@
-package com.example.earning;
+package com.example.earning.Register;
 
 
 import androidx.annotation.NonNull;
@@ -14,6 +14,7 @@ import android.provider.Settings.Secure;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.example.earning.R;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;

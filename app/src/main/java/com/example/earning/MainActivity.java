@@ -2,7 +2,6 @@ package com.example.earning;
 
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
@@ -21,6 +20,10 @@ import android.widget.Toast;
 import com.bumptech.glide.Glide;
 
 
+import com.example.earning.Activity.InviteActivity;
+import com.example.earning.Activity.ProfileActivity;
+import com.example.earning.Activity.SpinnerActivity;
+import com.example.earning.Model.ProfileModel;
 import com.facebook.ads.Ad;
 import com.facebook.ads.AdError;
 import com.facebook.ads.InterstitialAdListener;
@@ -139,13 +142,16 @@ public class MainActivity extends AppCompatActivity {
 
         ////Go to Profie (ProfilePic+CardProfileBtn)
         profilecard.setOnClickListener(v -> {
-            admobFacebookStartAds(1);
+            startActivity(new Intent(getApplicationContext(), ProfileActivity.class));
+            //admobFacebookStartAds(1);
         });
         profileImage.setOnClickListener(v ->{
-            admobFacebookStartAds(2);
+            startActivity(new Intent(getApplicationContext(), ProfileActivity.class));
+            //admobFacebookStartAds(2);
         });
         referCard.setOnClickListener(v ->{
-            admobFacebookStartAds(3);
+            startActivity(new Intent(getApplicationContext(), InviteActivity.class));
+//            admobFacebookStartAds(3);
         });
 
         dailyChekCard.setOnClickListener(v -> {
@@ -153,7 +159,9 @@ public class MainActivity extends AppCompatActivity {
             dailyChek();
         });
         spinCard.setOnClickListener(v -> {
-            admobFacebookStartAds(5);
+
+            startActivity(new Intent(getApplicationContext(), SpinnerActivity.class));
+            //admobFacebookStartAds(5);
         });
         aboutCard.setOnClickListener(v -> {
             admobFacebookStartAds(5);
@@ -508,7 +516,7 @@ public class MainActivity extends AppCompatActivity {
                         //startActivity(new Intent(getApplicationContext(),ProfileActivity.class));
                     }
                     if (i==3) {
-                        //startActivity(new Intent(getApplicationContext(),InviteActivity.class));
+                        startActivity(new Intent(getApplicationContext(),InviteActivity.class));
                     }
                     if (i==4) {
                         Toast.makeText(MainActivity.this, "Coin Added", Toast.LENGTH_SHORT).show();
