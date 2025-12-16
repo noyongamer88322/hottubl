@@ -156,7 +156,6 @@ public class ProfileActivity extends AppCompatActivity {
                             }
                         }
 
-
                         @Override
                         public void onPermissionRationaleShouldBeShown(List<PermissionRequest> list, PermissionToken permissionToken) {
 

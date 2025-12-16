@@ -170,7 +170,8 @@ public class MainActivity extends AppCompatActivity {
             admobFacebookStartAds(6);
         });
         watchCard.setOnClickListener(v ->{
-            admobFacebookStartAds(7);
+            startActivity(new Intent(getApplicationContext(), WatchActivity.class));
+//            admobFacebookStartAds(7);
         });
 
 

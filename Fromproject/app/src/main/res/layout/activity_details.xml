@@ -1,0 +1,902 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/animated_background"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/_16sdp">
+
+        <!-- Animated Toolbar with Shimmer Effect -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/toolbarCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:cardCornerRadius="0dp"
+            app:cardElevation="@dimen/_12sdp"
+            android:backgroundTint="@android:color/transparent"
+            android:translationZ="@dimen/_8sdp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_70sdp"
+                android:background="@drawable/animated_gradient_toolbar"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingEnd="@dimen/_12sdp">
+
+                <!-- Animated Back Button with Ripple -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/backBtnCard"
+                    android:layout_width="@dimen/_44sdp"
+                    android:layout_height="@dimen/_44sdp"
+                    android:layout_centerVertical="true"
+                    app:cardCornerRadius="@dimen/_22sdp"
+                    app:cardElevation="@dimen/_6sdp"
+                    android:layout_marginStart="@dimen/_4sdp"
+                    app:cardBackgroundColor="#60FFFFFF"
+                    android:stateListAnimator="@animator/button_elevation">
+
+                    <ImageView
+                        android:id="@+id/backBtn"
+                        android:layout_width="@dimen/_20sdp"
+                        android:layout_height="@dimen/_20sdp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/back"
+                        android:contentDescription="Back Button"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:tint="#ffffff"
+                        android:scaleType="centerInside"/>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Animated Title with Glow Effect -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:alpha="0"
+                    android:id="@+id/titleLayout">
+
+                    <TextView
+                        android:id="@+id/cname"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="HOT TUB MOVERS UK"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_15ssp"
+                        android:letterSpacing="0.08"
+                        android:shadowColor="#FFFFFF"
+                        android:shadowDx="0"
+                        android:shadowDy="0"
+                        android:shadowRadius="8"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="✨ Booking Details ✨"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/_10ssp"
+                        android:fontFamily="@font/poppins_medium"
+                        android:letterSpacing="0.05"/>
+                </LinearLayout>
+
+                <!-- Pulsating Profile Image -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/profileCard"
+                    android:layout_width="@dimen/_50sdp"
+                    android:layout_height="@dimen/_50sdp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+
+                    app:cardElevation="@dimen/_8sdp"
+                    app:strokeColor="#FFFFFF"
+                    app:strokeWidth="3dp">
+
+                    <ImageView
+                        android:id="@+id/imageprofile"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/hottublogo"
+                        android:contentDescription="Profile Image"
+                        android:scaleType="centerCrop"/>
+                </com.google.android.material.card.MaterialCardView>
+            </RelativeLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Main Content Card with Scale Animation -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/contentCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_16sdp"
+            app:layout_constraintTop_toBottomOf="@id/toolbarCard"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:cardCornerRadius="@dimen/_20sdp"
+            app:cardElevation="@dimen/_12sdp"
+            app:cardBackgroundColor="@android:color/white"
+            android:alpha="0"
+            android:scaleX="0.9"
+            android:scaleY="0.9">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/_18sdp">
+
+                <!-- Animated Header Section -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingBottom="@dimen/_16sdp"
+                    android:background="@drawable/header_shimmer">
+
+                    <View
+                        android:layout_width="@dimen/_5sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/rainbow_gradient"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="👤 Customer Information"
+                        android:textSize="@dimen/_15ssp"
+                        android:textColor="#1A1A1A"
+                        android:fontFamily="@font/poppins_bold"
+                        android:layout_marginStart="@dimen/_10sdp"/>
+                </LinearLayout>
+
+                <!-- Name Card with Slide Animation -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/nameCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    app:cardCornerRadius="@dimen/_12sdp"
+                    app:cardElevation="@dimen/_4sdp"
+                    android:backgroundTint="@android:color/transparent"
+                    app:strokeColor="#6366F1"
+                    app:strokeWidth="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/_14sdp"
+                        android:background="@drawable/gradient_indigo"
+                        android:gravity="center_vertical">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="@dimen/_36sdp"
+                            android:layout_height="@dimen/_36sdp"
+                            app:cardCornerRadius="@dimen/_18sdp"
+                            app:cardElevation="@dimen/_2sdp"
+                            app:cardBackgroundColor="#FFFFFF">
+
+                            <ImageView
+                                android:layout_width="@dimen/_22sdp"
+                                android:layout_height="@dimen/_22sdp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_menu_myplaces"
+                                app:tint="#6366F1"/>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="@dimen/_14sdp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Name"
+                                android:textSize="@dimen/_9ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_medium"
+                                android:alpha="0.8"/>
+
+                            <TextView
+                                android:id="@+id/tvName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Firstname"
+                                android:textSize="@dimen/_12ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Email Card with Gradient -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/emailCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    app:cardCornerRadius="@dimen/_12sdp"
+                    app:cardElevation="@dimen/_4sdp"
+                    android:backgroundTint="@android:color/transparent"
+                    app:strokeColor="#EC4899"
+                    app:strokeWidth="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/_14sdp"
+                        android:background="@drawable/gradient_pink"
+                        android:gravity="center_vertical">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="@dimen/_36sdp"
+                            android:layout_height="@dimen/_36sdp"
+                            app:cardCornerRadius="@dimen/_18sdp"
+                            app:cardElevation="@dimen/_2sdp"
+                            app:cardBackgroundColor="#FFFFFF">
+
+                            <ImageView
+                                android:layout_width="@dimen/_22sdp"
+                                android:layout_height="@dimen/_22sdp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_dialog_email"
+                                app:tint="#EC4899"/>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="@dimen/_14sdp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Email Address"
+                                android:textSize="@dimen/_9ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_medium"
+                                android:alpha="0.8"/>
+
+                            <TextView
+                                android:id="@+id/tvGmail"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Email"
+                                android:textSize="@dimen/_12ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Phone Card with Pulse Animation -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/phoneCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    app:cardCornerRadius="@dimen/_12sdp"
+                    app:cardElevation="@dimen/_4sdp"
+                    android:backgroundTint="@android:color/transparent"
+                    app:strokeColor="#10B981"
+                    app:strokeWidth="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/_14sdp"
+                        android:background="@drawable/gradient_green"
+                        android:gravity="center_vertical">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="@dimen/_36sdp"
+                            android:layout_height="@dimen/_36sdp"
+                            app:cardCornerRadius="@dimen/_18sdp"
+                            app:cardElevation="@dimen/_2sdp"
+                            app:cardBackgroundColor="#FFFFFF">
+
+                            <ImageView
+                                android:layout_width="@dimen/_22sdp"
+                                android:layout_height="@dimen/_22sdp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_menu_call"
+                                app:tint="#10B981"/>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="@dimen/_14sdp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Phone Number"
+                                android:textSize="@dimen/_9ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_medium"
+                                android:alpha="0.8"/>
+
+                            <TextView
+                                android:id="@+id/tvNumber"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_bold"
+                                android:text="Number"
+                                android:textColor="#FFFFFF"
+                                android:textSize="@dimen/_12ssp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.floatingactionbutton.FloatingActionButton
+                            android:id="@+id/btnCall"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:src="@android:drawable/ic_menu_call"
+                            app:fabCustomSize="@dimen/_44sdp"
+                            app:maxImageSize="@dimen/_24sdp"
+                            app:tint="#FFFFFF"
+                            app:backgroundTint="#10B981"
+                            app:elevation="@dimen/_6sdp"
+                            app:rippleColor="#80FFFFFF"/>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Service Details Header -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingTop="@dimen/_12sdp"
+                    android:paddingBottom="@dimen/_16sdp">
+
+                    <View
+                        android:layout_width="@dimen/_5sdp"
+                        android:layout_height="@dimen/_28sdp"
+                        android:background="@drawable/card_gradient_background_cool"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🎯 Service Details"
+                        android:textSize="@dimen/_15ssp"
+                        android:textColor="#1A1A1A"
+                        android:fontFamily="@font/poppins_bold"
+                        android:layout_marginStart="@dimen/_10sdp"/>
+                </LinearLayout>
+
+
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    app:cardCornerRadius="@dimen/_12sdp"
+                    app:cardElevation="@dimen/_4sdp"
+                    android:backgroundTint="@android:color/transparent"
+                    app:strokeColor="#F59E0B"
+                    app:strokeWidth="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/_14sdp"
+                        android:background="@drawable/gradient_orange"
+                        android:gravity="center_vertical">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="@dimen/_36sdp"
+                            android:layout_height="@dimen/_36sdp"
+                            app:cardCornerRadius="@dimen/_18sdp"
+                            app:cardElevation="@dimen/_2sdp"
+                            app:cardBackgroundColor="#FFFFFF">
+                            <ImageView
+                                android:layout_width="@dimen/_22sdp"
+                                android:layout_height="@dimen/_22sdp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_menu_info_details"
+                                app:tint="#F59E0B"/>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginStart="@dimen/_14sdp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="What's the reason for moving a hot tub? *"
+                                android:textSize="@dimen/_9ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_bold"
+                                android:alpha="0.8"/>
+                            <TextView
+                                android:id="@+id/tvHottub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Hottub"
+                                android:textSize="@dimen/_12ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_medium"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <!-- POSTCODE CARD -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/postcodeCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    android:backgroundTint="@android:color/transparent"
+                    app:strokeColor="#6366F1"
+                    app:strokeWidth="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="14dp"
+                        android:background="@drawable/gradient_indigo"
+                        android:gravity="center_vertical">
+
+                        <!-- ICON -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/postcodeIconCard"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            app:cardCornerRadius="18dp"
+                            app:cardElevation="2dp"
+                            app:cardBackgroundColor="#FFFFFF">
+
+                            <ImageView
+                                android:id="@+id/postcodeIcon"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_menu_mylocation"
+                                app:tint="#6366F1" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- TEXT -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="14dp">
+
+                            <TextView
+                                android:id="@+id/postcodeLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="what's the postcode that we are collecting the hot tub from?"
+                                android:textSize="10sp"
+                                android:textColor="#FFFFFF"
+                                android:alpha="0.8"
+                                android:fontFamily="sans-serif-medium"/>
+
+                            <TextView
+                                android:id="@+id/tvPostcode"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="SW1A 1AA"
+                                android:textSize="14sp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="sans-serif-bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <!-- DELIVERY CARD -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/deliveryCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    android:backgroundTint="@android:color/transparent"
+                    app:strokeColor="#10B981"
+                    app:strokeWidth="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="14dp"
+                        android:background="@drawable/gradient_green"
+                        android:gravity="center_vertical">
+
+                        <!-- ICON -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/deliveryIconCard"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            app:cardCornerRadius="18dp"
+                            app:cardElevation="2dp"
+                            app:cardBackgroundColor="#FFFFFF">
+
+                            <ImageView
+                                android:id="@+id/deliveryIcon"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_menu_send"
+                                app:tint="#10B981" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- TEXT -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="14dp">
+
+                            <TextView
+                                android:id="@+id/deliveryLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Great! And what's the postcode of where we're delivering to?"
+                                android:textSize="10sp"
+                                android:textColor="#FFFFFF"
+                                android:alpha="0.8"
+                                android:fontFamily="sans-serif-medium"/>
+
+                            <TextView
+                                android:id="@+id/tvWhereDelivery"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Standard Delivery"
+                                android:textSize="14sp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="sans-serif-bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <!-- PREFERENCE CARD -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/preferenceCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    android:backgroundTint="@android:color/transparent"
+                    app:strokeColor="#F59E0B"
+                    app:strokeWidth="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="14dp"
+                        android:background="@drawable/gradient_orange"
+                        android:gravity="center_vertical">
+
+                        <!-- ICON -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/preferenceIconCard"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            app:cardCornerRadius="18dp"
+                            app:cardElevation="2dp"
+                            app:cardBackgroundColor="#FFFFFF">
+
+                            <ImageView
+                                android:id="@+id/preferenceIcon"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_menu_manage"
+                                app:tint="#F59E0B" />
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- TEXT -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="14dp">
+
+                            <TextView
+                                android:id="@+id/preferenceLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Which of the below would you prefer? *v"
+                                android:textSize="10sp"
+                                android:textColor="#FFFFFF"
+                                android:alpha="0.8"
+                                android:fontFamily="sans-serif-medium"/>
+
+                            <TextView
+                                android:id="@+id/tvPrefer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="No Preference"
+                                android:textSize="14sp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="sans-serif-bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <!-- Option Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/optionCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    app:cardCornerRadius="@dimen/_12sdp"
+                    app:cardElevation="@dimen/_4sdp"
+                    android:backgroundTint="@android:color/transparent"
+                    app:strokeColor="#F59E0B"
+                    app:strokeWidth="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/_14sdp"
+                        android:background="@drawable/gradient_orange"
+                        android:gravity="center_vertical">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="@dimen/_36sdp"
+                            android:layout_height="@dimen/_36sdp"
+                            app:cardCornerRadius="@dimen/_18sdp"
+                            app:cardElevation="@dimen/_2sdp"
+                            app:cardBackgroundColor="#FFFFFF">
+
+                            <ImageView
+                                android:layout_width="@dimen/_22sdp"
+                                android:layout_height="@dimen/_22sdp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_menu_agenda"
+                                app:tint="#F59E0B"/>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="@dimen/_14sdp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Option"
+                                android:textSize="@dimen/_9ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_medium"
+                                android:alpha="0.8"/>
+
+                            <TextView
+                                android:id="@+id/tvOption"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Option 1"
+                                android:textSize="@dimen/_12ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+
+                <!-- Time Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/timeCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_10sdp"
+                    app:cardCornerRadius="@dimen/_12sdp"
+                    app:cardElevation="@dimen/_4sdp"
+                    android:backgroundTint="@android:color/transparent"
+                    app:strokeColor="#10B981"
+                    app:strokeWidth="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/_14sdp"
+                        android:background="@drawable/gradient_green"
+                        android:gravity="center_vertical">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="@dimen/_36sdp"
+                            android:layout_height="@dimen/_36sdp"
+                            app:cardCornerRadius="@dimen/_18sdp"
+                            app:cardElevation="@dimen/_2sdp"
+                            app:cardBackgroundColor="#FFFFFF">
+
+                            <ImageView
+                                android:layout_width="@dimen/_22sdp"
+                                android:layout_height="@dimen/_22sdp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_menu_recent_history"
+                                app:tint="#10B981"/>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="@dimen/_14sdp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Time"
+                                android:textSize="@dimen/_9ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_medium"
+                                android:alpha="0.8"/>
+
+                            <TextView
+                                android:id="@+id/tvTime"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="10:00 AM"
+                                android:textSize="@dimen/_12ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_bold"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Hot Tub, Postcode, Delivery, Preference, Schedule, Time Cards -->
+
+
+                <!-- Following same gradient pattern with different colors -->
+
+
+                <!-- Continue with similar cards for other fields... -->
+
+                <!-- Quote Card with Special Animation -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/quoteCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    app:cardCornerRadius="@dimen/_16sdp"
+                    app:cardElevation="@dimen/_12sdp"
+                    android:backgroundTint="@android:color/transparent">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/_20sdp"
+                        android:background="@drawable/rainbow_gradient"
+                        android:gravity="center_vertical">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="💰 Estimated Quote"
+                                android:textSize="@dimen/_11ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_medium"
+                                android:alpha="0.9"/>
+
+                            <TextView
+                                android:id="@+id/tvQuote"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="£250"
+                                android:textSize="@dimen/_24ssp"
+                                android:textColor="#FFFFFF"
+                                android:fontFamily="@font/poppins_bold"
+                                android:shadowColor="#000000"
+                                android:shadowDx="2"
+                                android:shadowDy="2"
+                                android:shadowRadius="4"/>
+                        </LinearLayout>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="@dimen/_56sdp"
+                            android:layout_height="@dimen/_56sdp"
+                            app:cardCornerRadius="@dimen/_28sdp"
+                            app:cardElevation="@dimen/_4sdp"
+                            app:cardBackgroundColor="#40FFFFFF">
+                            <ImageView
+                                android:layout_width="@dimen/_32sdp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:layout_gravity="center"
+                                android:src="@android:drawable/ic_dialog_info"
+                                app:tint="#FFFFFF"/>
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Animated Action Buttons -->
+<!--                <LinearLayout-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:orientation="horizontal"-->
+<!--                    android:layout_marginTop="@dimen/_20sdp"-->
+<!--                    android:weightSum="2">-->
+
+<!--                    <com.google.android.material.button.MaterialButton-->
+<!--                        android:id="@+id/btnReject"-->
+<!--                        android:layout_width="0dp"-->
+<!--                        android:layout_height="@dimen/_56sdp"-->
+<!--                        android:layout_weight="1"-->
+<!--                        android:layout_marginEnd="@dimen/_8sdp"-->
+<!--                        android:text="✕ Reject"-->
+<!--                        android:textColor="#FFFFFF"-->
+<!--                        android:backgroundTint="#EF4444"-->
+<!--                        app:cornerRadius="@dimen/_16sdp"-->
+<!--                        app:iconGravity="textStart"-->
+<!--                        android:fontFamily="@font/poppins_bold"-->
+<!--                        android:textSize="@dimen/_12ssp"-->
+<!--                        app:elevation="@dimen/_8sdp"-->
+<!--                        android:stateListAnimator="@animator/button_press"/>-->
+
+<!--                    <com.google.android.material.button.MaterialButton-->
+<!--                        android:id="@+id/btnAccept"-->
+<!--                        android:layout_width="0dp"-->
+<!--                        android:layout_height="@dimen/_56sdp"-->
+<!--                        android:layout_weight="1"-->
+<!--                        android:layout_marginStart="@dimen/_8sdp"-->
+<!--                        android:text="✓ Accept"-->
+<!--                        android:textColor="#FFFFFF"-->
+<!--                        android:backgroundTint="#10B981"-->
+<!--                        app:cornerRadius="@dimen/_16sdp"-->
+<!--                        app:iconGravity="textStart"-->
+<!--                        android:fontFamily="@font/poppins_bold"-->
+<!--                        android:textSize="@dimen/_12ssp"-->
+<!--                        app:elevation="@dimen/_8sdp"-->
+<!--                        android:stateListAnimator="@animator/button_press"/>-->
+<!--                </LinearLayout>-->
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

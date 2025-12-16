@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+    <array name="random_backgrounds">
+        <item>@drawable/card_gradient_background</item>
+        <item>@drawable/card_gradient_background_cool</item>
+        <item>@drawable/card_gradient_background_nature</item>
+        <item>@drawable/card_background</item>
+    </array>
+
+
+</resources>
